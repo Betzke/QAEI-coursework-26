@@ -1,0 +1,107 @@
+% QAEI 2026 coursework report
+% Limit (spec p. 2-3): max. 5 written pages, NOT counting cover page, table of contents
+% and references.  2 pages advanced method (Set 3: contrails) + 3 pages BAU vs SAF.
+% Build:  latexmk -xelatex main.tex   (Imperial Sans needs fontspec -> XeLaTeX)
+% Formal layout follows the official Imperial LaTeX templates (ImperialLetterhead.cls,
+% ../imperial_latex_templates-main): Imperial Sans Text, 10 pt on 12.5 pt, justified (template: ragged right),
+% no indent + 12.5 pt paragraph skip, 2.5 cm side margins; ICLBlue only on cover and section headings.
+% Fonts/logo are (c) Imperial, for Imperial students only -> NOT committed (see .gitignore).
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[british]{babel}
+\usepackage{csquotes}
+\usepackage{fontsize}
+\changefontsize[12.5pt]{10pt}                 % template: 10 pt on 12.5 pt
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX, WordSpace={1,1.3,0.35}}  % Imperial Sans allows 33 % word-space shrink -> cramped justified lines; limit it
+\newcommand{\imperialdir}{../imperial_latex_templates-main}
+\IfFontExistsTF{Imperial Sans Text}{
+  \setmainfont{Imperial Sans Text}[UprightFont=*-Regular, BoldFont=*-Bold,
+    ItalicFont=*-Regular, ItalicFeatures={FakeSlant=0.2}, BoldItalicFont=*-Bold, BoldItalicFeatures={FakeSlant=0.2}]
+  \newfontface{\ImperialSansExtraBold}{Imperial Sans Text Extrabold}
+  \newfontface{\ImperialSansMedium}{Imperial Sans Text Medium}
+}{
+  \setmainfont{ImperialSansText}[Path=\imperialdir/Fonts/, UprightFont=*-Regular.ttf, BoldFont=*-Bold.ttf,
+    ItalicFont=*-Regular.ttf, ItalicFeatures={FakeSlant=0.2}, BoldItalicFont=*-Bold.ttf, BoldItalicFeatures={FakeSlant=0.2}]  % no italic cut in Imperial Sans
+  \newfontface{\ImperialSansExtraBold}{ImperialSansText-Extrabold.ttf}[Path=\imperialdir/Fonts/]
+  \newfontface{\ImperialSansMedium}{ImperialSansText-Medium.ttf}[Path=\imperialdir/Fonts/]
+}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=3cm,left=2.5cm,right=2.5cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\sisetup{group-separator={,},group-minimum-digits=4,mode=text,retain-explicit-plus}   % numbers/units in Imperial Sans
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,topsep=0pt}               % template
+\usepackage[svgnames]{xcolor}
+\definecolor{ICLBlue}{RGB}{0,0,205}            % template
+\definecolor{ICLDarkBlue}{RGB}{0,0,128}        % template (poster/beamer)
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage[style=numeric-comp,sorting=none,maxcitenames=2,maxbibnames=5,minbibnames=3,giveninits=true,
+            date=iso,urldate=iso,seconds=true,backend=biber]{biblatex}
+\addbibresource{references.bib}
+\renewcommand*{\bibfont}{\raggedright}   % no letter-spaced DOIs/URLs
+\usepackage{hyperref}
+\usepackage{multicol}
+\usepackage{float}     % [H]: appendix floats stay under their heading
+\usepackage{acronym}   % clickable abbreviations: \acs{SAF} links to the list in abbreviations.tex
+\urlstyle{same}   % URLs/DOIs in Imperial Sans (a second \setmonofont with the same TTF breaks xdvipdfmx glyph widths)
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black,
+            pdftitle={Airline Impact Assessment: G650ER Los Angeles--Mykonos},pdfauthor={Ben Witzke}}
+
+% paragraphs: justified, no indent, 12.5 pt between paragraphs (template spacing)
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt}   % template: 12.5 pt (reduced for the page limit)
+
+% headings: compact spacing (parskip is added on top); only top-level headings in ICLBlue
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\color{ICLBlue}}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{2pt}
+\titlespacing*{\subsection}{0pt}{6pt}{0pt}
+\titlespacing*{\paragraph}{0pt}{0pt}{0.8em}
+
+% footer: plain centred page number (as before; template footer not used)
+\pagestyle{plain}
+
+\graphicspath{{../Results_Basic/}{../Results_Advanced/}{../figures/}{../imperial_latex_templates-main/Images/}}
+
+% to-do markers (remove before submission)
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% ---- cover page data -------------------------------------------------------
+\newcommand{\commitlink}{https://github.com/Betzke/QAEI-coursework-26}
+
+\begin{document}
+
+\input{titlepage}
+\pagenumbering{gobble}   % contents page unnumbered: the 5 written pages are numbered 1-5
+\tableofcontents
+\input{abbreviations}
+\clearpage
+\pagenumbering{arabic}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+The aim of this coursework is to quantify the environmental impacts of an airline that operates one daily round trip with a Gulfstream G650ER from Los Angeles to Mykonos \parencite{qaei_spec}. First, the chosen advanced method is introduced and compared with the basic set of methods to quantify the environmental impact (Chapter~\ref{sec:advanced}). This is followed by an environmental impact assessment, which compares the \acs{BAU} and \acs{SAF} scenarios and ends with a recommendation on environmental cost--benefit grounds (Chapter~\ref{sec:assessment}).
+
+\input{sections/01_advanced}
+\input{sections/02_assessment}
+
+\clearpage
+\printbibliography[heading=bibintoc]
+
+% Appendix: does not count towards the 5 written pages (confirmed 9 Dec 2026)
+\clearpage
+\input{sections/A_appendix}
+
+\end{document}

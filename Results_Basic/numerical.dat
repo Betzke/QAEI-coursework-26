@@ -1,0 +1,63 @@
+# QAEI coursework 2026 - Premium airline (Gulfstream G650ER, LAX-JMK)
+# Method: Basic
+# Generated: 2026-12-11 13:01
+# Contrails: basic data (LONG_MM.npz)
+
+[BAU]
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                             102349  kg NOx (NO2 basis)
+Annual nvPM number                                1.77856e+22  #
+Global ozone burden change                        0.000619891  Tg
+Ozone mortalities (worldwide)                        0.616456  deaths/yr
+PM2.5 mortalities (worldwide)                        0.626075  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3551.52  tCO2 eq
+Climate impact NOx + CO2                                43204  tCO2 eq
+Climate impact contrails (GWP100)                      188608  tCO2 eq
+Flights with net cooling contrail                     9.58904  %
+Flights with net warming contrail                      90.137  %
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    802643  USD2024
+Cost: climate - contrails                         4.26254e+07  USD2024
+Cost: air quality - ozone                         1.04949e+07  USD2024
+Cost: air quality - PM2.5                         1.06587e+07  USD2024
+Cost: climate total                               5.23895e+07  USD2024
+Cost: air quality total                           2.11536e+07  USD2024
+Cost: total environmental                         7.35431e+07  USD2024
+Annual fuel cost                                  9.78172e+06  USD2024
+
+[SAF]
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                            97231.8  kg NOx (NO2 basis)
+Annual nvPM number                                8.89281e+21  #
+Global ozone burden change                        0.000588896  Tg
+Ozone mortalities (worldwide)                        0.585633  deaths/yr
+PM2.5 mortalities (worldwide)                        0.594771  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3373.94  tCO2 eq
+Climate impact NOx + CO2                              43026.5  tCO2 eq
+Climate impact contrails (GWP100)                      150886  tCO2 eq
+Flights with net cooling contrail                     9.58904  %
+Flights with net warming contrail                      90.137  %
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    762511  USD2024
+Cost: climate - contrails                         3.41003e+07  USD2024
+Cost: air quality - ozone                         9.97018e+06  USD2024
+Cost: air quality - PM2.5                         1.01257e+07  USD2024
+Cost: climate total                               4.38243e+07  USD2024
+Cost: air quality total                           2.00959e+07  USD2024
+Cost: total environmental                         6.39202e+07  USD2024
+Annual fuel cost                                  1.95634e+07  USD2024
+
+[SAF vs BAU]
+Avoided damage: CO2                                         0  USD2024
+Avoided damage: NOx                                   40132.2  USD2024
+Avoided damage: Contrails                         8.52508e+06  USD2024
+Avoided damage: Ozone                                  524746  USD2024
+Avoided damage: PM2.5                                  532934  USD2024
+Avoided environmental damage (total)              9.62289e+06  USD2024
+Extra fuel cost of SAF                            9.78172e+06  USD2024
+Net benefit of SAF (avoided - extra cost)             -158825  USD2024
+Benefit/cost ratio                                   0.983763  -

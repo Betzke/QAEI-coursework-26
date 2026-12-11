@@ -1,0 +1,19 @@
+% Numbers: Results_*/numerical.dat and supporting_output/*_full.dat
+% Advanced numbers: 365 CoCiP days (Results_Advanced/numerical.dat)
+%   break-even BAU contrail damage at f = 0.7385: (9.78172 - 1.09781)/(1 - 0.7385) = 33.2 M
+%   contrail damage basic/advanced: 42.6254/1.63904 = 26.0 ; GWP20 multiple 33.2/1.639 = 20.3
+%   GWP20/GWP100 for a short-lived forcer = AGWP100/AGWP20 of CO2 (IPCC AR5: 9.17e-14/2.49e-14 = 3.7)
+%   Monte Carlo (python -m qaei.report.monte_carlo, N=1e5, 365 days): basic 0.98 [0.32-3.29] P>1 49 %;
+%     FL410 0.16 [0.07-0.39] P>1 0 %; FL350 0.67 [0.25-2.06] P>1 27 %
+%   life-cycle CO2 needed at FL410: (9.78172 - 1.52637)/8.96147 = 92 %
+%   desulphurisation (Barrett et al. 2012, ULS jet fuel): 900-4000 deaths/yr avoided worldwide;
+%     this route's share of global jet fuel 12.55 kt / ~188 Mt (2006 inventory) -> 0.060-0.27 deaths/yr
+%     x VSL 17.02 M = 1.0-4.5 M/yr -> B/C (1.53 + 1.0..4.5)/9.78 = 0.26-0.62 (upper bound: incl. LTO)
+\subsection{Cost--benefit and robustness}
+\label{sec:costbenefit}
+
+With the basic method, the \acs{SAF} decision is uncertain. The benefit/cost ratio of 0.98 (Table~\ref{tab:costs}) lies within 2\,\% of break-even, and because 89\,\% of the benefit is the assumed contrail reduction, a 2\,\% change in any contrail input, the \acs{SCC} or the fuel price would tip it, whereas the \acs{VSL} for example would have to rise by 15\,\%. With my own \acs{CoCiP} runs at \acs{FL}410, \acs{SAF} clearly does not pay off. The ratio falls to 0.16 (90\,\% range 0.07--0.39, never above one), because the contrail damage that \acs{SAF} could reduce is 26 times smaller. Even with the simulated \acs{SAF} factor of 0.74, the \acs{BAU} contrail damage would have to be 20 times larger (\$33\,M per year) to break even. The cruise altitude matters more than any model setting. At \acs{FL}350, where contrails persist on almost every flight, the ratio is 0.56 (Monte Carlo median 0.67, above one in 27\,\% of the cases), but of the individual sensitivity cases only raising \acs{RHi} by 11\,\% exceeds one (Section~\ref{sec:adv_uncertainty}). Effects outside the basic method do not change this. A GWP\textsubscript{20}, which weights contrails 3.7 times more, would still leave the contrail damage at \acs{FL}410 a factor of 5 short of break-even. Removing the 14.8\,t of SO\textsubscript{2} per year, which GEOS-Chem does not include, would avoid \$1.0--4.5\,M per year (global estimate of \textcite{barrett2012} scaled to this route), raising the ratio at \acs{FL}410 to at most 0.6.
+
+\subsection{Recommendation}
+\label{sec:recommendation}
+On environmental cost--benefit grounds, I recommend against adopting \acs{SAF} on this route. \acs{SAF} doubles the fuel cost (\$9.8\,M more per year), but at the cruise altitude of the G650ER it avoids only \$1.5\,M of environmental damage per year, because tailpipe CO\textsubscript{2} is unchanged, the 5\,\% NO\textsubscript{\textit{x}} reduction has little effect, and the contrails that \acs{SAF} would weaken rarely persist at \acs{FL}410. The near break-even of the basic method relies on pre-calculated contrail data that most likely represent a larger aircraft at a lower altitude. This result is specific to a business jet cruising above most ice-supersaturated layers. At airliner levels, \acs{SAF} would come close to break-even (ratio 0.56 at \acs{FL}350, 1.10 with \acs{RHi} raised by 11\,\%), and it would also pay off if the fuel delivered life-cycle CO\textsubscript{2} savings above 90\,\%. The ratio is computed per flight, independent of the number of passengers, and therefore judges only the fuel, not the transport itself, whose damage of \$3{,}900 per passenger and one-way flight remains large with either fuel.

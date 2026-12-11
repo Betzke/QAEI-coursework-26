@@ -1,0 +1,133 @@
+# QAEI coursework 2026 - Premium airline (Gulfstream G650ER, LAX-JMK)
+# Method: Basic
+# Generated: 2026-12-11 13:01
+# Contrails: basic data (LONG_MM.npz)
+
+[BAU]
+LTO fuel per cycle (not in totals)                    609.156  kg
+LTO NOx per cycle (not in totals)                     5.13196  kg
+LTO nvPM mass per cycle (not in totals)             0.0615136  kg
+LTO nvPM number per cycle (not in totals)         8.29027e+17  #
+Great-circle distance (one way)                       11237.6  km
+Cruise time (one way)                                  12.023  h
+Cruise altitude                                       12496.8  m
+Mass at end of cruise                                   27824  kg
+Overall engine efficiency (from TSFC)                0.312102  -
+Fuel burn per flight                                  17177.6  kg
+Mean cruise fuel flow per engine                     0.198435  kg/s
+Sea-level-equivalent fuel flow per engine            0.444515  kg/s
+Cruise EI(NOx)                                        8.15645  g/kg
+Cruise EI(nvPM mass)                                  94.6088  mg/kg
+Cruise EI(nvPM number)                            1.41738e+15  #/kg
+Flights per year                                        730.5  -
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                             102349  kg NOx (NO2 basis)
+Annual nvPM mass                                      1187.18  kg
+Annual nvPM number                                1.77856e+22  #
+Fuel sulphur content                                      600  ppm
+Annual SO2 (not in GEOS-Chem response)                14756.8  kg
+Annual SO4 (not in GEOS-Chem response)                451.738  kg
+Simulated NOx in Emissions file                            28  Gg/yr
+NOx scaling factor (our NOx / simulated NOx)       0.00365533  -
+Global ozone burden change                        0.000619891  Tg
+Ozone production efficiency (burden / annual NOx)         5.80426  mol O3 per (mol NOx/yr)
+Area-mean ozone column change                       0.0566791  mDU
+Max ozone column change                              0.219139  mDU
+Pop-weighted surface O3 change                      0.0200993  pptv
+Pop-weighted surface PM2.5 change                  0.00188161  ng m-3
+Mean contrail EF per flight-km                        77.4773  GJ/km
+Contrail EF factor vs BAU (assumed)                         1  -
+Annual contrail energy forcing                    6.36015e+17  J
+Flights with net warming contrail                      90.137  %
+Flights with net cooling contrail                     9.58904  %
+Flights with no persistent contrail                  0.273973  %
+Ozone mortalities (worldwide)                        0.616456  deaths/yr
+PM2.5 mortalities (worldwide)                        0.626075  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3551.52  tCO2 eq
+Climate impact NOx + CO2                                43204  tCO2 eq
+Climate impact contrails (GWP100)                      188608  tCO2 eq
+Value of statistical life                         1.70246e+07  USD2024
+Social cost of carbon                                     226  USD2024/tCO2
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    802643  USD2024
+Cost: climate - contrails                         4.26254e+07  USD2024
+Cost: air quality - ozone                         1.04949e+07  USD2024
+Cost: air quality - PM2.5                         1.06587e+07  USD2024
+Cost: climate total                               5.23895e+07  USD2024
+Cost: air quality total                           2.11536e+07  USD2024
+Cost: total environmental                         7.35431e+07  USD2024
+Climate share of environmental cost                   71.2365  %
+Environmental cost per ASK                           0.471515  USD2024/seat-km
+Annual fuel cost                                  9.78172e+06  USD2024
+
+[SAF]
+LTO fuel per cycle (not in totals)                    609.156  kg
+LTO NOx per cycle (not in totals)                     4.87536  kg
+LTO nvPM mass per cycle (not in totals)             0.0307568  kg
+LTO nvPM number per cycle (not in totals)         4.14514e+17  #
+Great-circle distance (one way)                       11237.6  km
+Cruise time (one way)                                  12.023  h
+Cruise altitude                                       12496.8  m
+Mass at end of cruise                                   27824  kg
+Overall engine efficiency (from TSFC)                0.312102  -
+Fuel burn per flight                                  17177.6  kg
+Mean cruise fuel flow per engine                     0.198435  kg/s
+Sea-level-equivalent fuel flow per engine            0.444515  kg/s
+Cruise EI(NOx)                                        7.74862  g/kg
+Cruise EI(nvPM mass)                                  47.3044  mg/kg
+Cruise EI(nvPM number)                            7.08688e+14  #/kg
+Flights per year                                        730.5  -
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                            97231.8  kg NOx (NO2 basis)
+Annual nvPM mass                                      593.589  kg
+Annual nvPM number                                8.89281e+21  #
+Fuel sulphur content                                        0  ppm
+Annual SO2 (not in GEOS-Chem response)                      0  kg
+Annual SO4 (not in GEOS-Chem response)                      0  kg
+Simulated NOx in Emissions file                            28  Gg/yr
+NOx scaling factor (our NOx / simulated NOx)       0.00347256  -
+Global ozone burden change                        0.000588896  Tg
+Ozone production efficiency (burden / annual NOx)         5.80426  mol O3 per (mol NOx/yr)
+Area-mean ozone column change                       0.0538451  mDU
+Max ozone column change                              0.208182  mDU
+Pop-weighted surface O3 change                      0.0190943  pptv
+Pop-weighted surface PM2.5 change                  0.00178753  ng m-3
+Mean contrail EF per flight-km                        61.9819  GJ/km
+Contrail EF factor vs BAU (assumed)                       0.8  -
+Annual contrail energy forcing                    5.08812e+17  J
+Flights with net warming contrail                      90.137  %
+Flights with net cooling contrail                     9.58904  %
+Flights with no persistent contrail                  0.273973  %
+Ozone mortalities (worldwide)                        0.585633  deaths/yr
+PM2.5 mortalities (worldwide)                        0.594771  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3373.94  tCO2 eq
+Climate impact NOx + CO2                              43026.5  tCO2 eq
+Climate impact contrails (GWP100)                      150886  tCO2 eq
+Value of statistical life                         1.70246e+07  USD2024
+Social cost of carbon                                     226  USD2024/tCO2
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    762511  USD2024
+Cost: climate - contrails                         3.41003e+07  USD2024
+Cost: air quality - ozone                         9.97018e+06  USD2024
+Cost: air quality - PM2.5                         1.01257e+07  USD2024
+Cost: climate total                               4.38243e+07  USD2024
+Cost: air quality total                           2.00959e+07  USD2024
+Cost: total environmental                         6.39202e+07  USD2024
+Climate share of environmental cost                   68.5609  %
+Environmental cost per ASK                           0.409819  USD2024/seat-km
+Annual fuel cost                                  1.95634e+07  USD2024
+
+[SAF vs BAU]
+Avoided damage: CO2                                         0  USD2024
+Avoided damage: NOx                                   40132.2  USD2024
+Avoided damage: Contrails                         8.52508e+06  USD2024
+Avoided damage: Ozone                                  524746  USD2024
+Avoided damage: PM2.5                                  532934  USD2024
+Avoided environmental damage (total)              9.62289e+06  USD2024
+Extra fuel cost of SAF                            9.78172e+06  USD2024
+Net benefit of SAF (avoided - extra cost)             -158825  USD2024
+Benefit/cost ratio                                   0.983763  -

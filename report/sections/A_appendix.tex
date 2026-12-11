@@ -1,0 +1,159 @@
+% =====================================================================
+\appendix
+\section{Appendix}
+% =====================================================================
+\subsection{CoCiP setup}
+\label{app:cocip_inputs}
+\begin{table}[H]
+  \centering\small
+  \caption{CoCiP flight input and settings.}
+  \label{tab:cocip_inputs}
+  \begin{tabular}{ll}
+    \toprule
+    Input / setting & Value \\
+    \midrule
+    Track & great circle LAX--JMK, \SI{11238}{km} \parencite{qaei_spec} \\
+    Waypoints & every 60\,s (723 per flight) \\
+    Flight level & \acs{FL}410 (main) \parencite{avweek_g650}, \acs{FL}350 (sensitivity) \\
+    Flight profile & cruise only at constant flight level (no climb, descent) \\
+    Departure & 09:00\,\acs{UTC} out \parencite{qaei_spec}, 21:00\,\acs{UTC} back \\
+    Mach, true airspeed & 0.88 \parencite{qaei_spec}, $\approx$\SI{260}{m/s} (still air) \\
+    Aircraft mass & 45.0 $\to$ 27.8\,t (Breguet, Section~\ref{sec:emissions}) \\
+    Fuel flow (aircraft) & 0.50 $\to$ 0.31\,kg/s (Breguet, Section~\ref{sec:emissions}) \\
+    Overall efficiency $\eta$ & 0.312 (from cruise \acs{TSFC}, Appendix~\ref{app:eta}) \\
+    \acs{nvPM} number \acs{EI} & \num{1.42e15}\,kg$^{-1}$, \acs{SAF} \num{7.1e14}\,kg$^{-1}$ \parencite{dubois2006,qaei_spec} \\
+    Wingspan & 30.35\,m \parencite{qaei_spec} \\
+    \midrule
+    Model & \acs{CoCiP} in pyContrails 0.66 \parencite{schumann2012,pycontrails} \\
+    Meteorology & \acs{ERA5}, hourly, $0.25^\circ$, 8 levels 400--150\,hPa \parencite{hersbach2020} \\
+    Domain & 15--85$^\circ$N, 160$^\circ$W--60$^\circ$E \\
+    Humidity scaling & \acs{RHi} +3\,\% (\acs{RHi}/0.97) \parencite{pycontrails,teoh2022} \\
+    Max.\ contrail age & 10\,h \\
+    Wind & still air (main), \acs{ERA5} wind (sensitivity) \\
+    Runs per day & 40 (main and sensitivity cases) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering\small
+  \caption{CoCiP runs per day.}
+  \label{tab:cocip_cases}
+  \begin{tabular}{lll}
+    \toprule
+    Case & Setting & Runs \\
+    \midrule
+    Main cases & out/back, \acs{FL}410/\acs{FL}350, \acs{BAU}/\acs{SAF}, still air/wind & 16 \\
+    Constant humidity scaling & \acs{RHi} +11\,\% (\acs{RHi}/0.90) and unscaled (\acs{BAU}) & 8 \\
+    Exponential boost & \textcite{teoh2022} as in pyContrails, \acs{BAU} and \acs{SAF} & 8 \\
+    Latitude-corrected boost & pyContrails extension (\acs{BAU}) & 4 \\
+    \acs{nvPM} number $\times 2$ & \acs{BAU}, still air & 4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Surface composition changes}
+\label{app:maps}
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}{0.45\linewidth}\includegraphics[width=\linewidth]{Ozone.png}\caption{Surface O\textsubscript{3} [pptv]}\end{subfigure}
+  \begin{subfigure}{0.45\linewidth}\includegraphics[width=\linewidth]{PM.png}\caption{Surface \acs{PM25} [\si{ng.m^{-3}}]}\end{subfigure}
+  \caption{Annual-mean surface changes due to the route NO\textsubscript{\textit{x}} (\acs{BAU}).}
+  \label{fig:maps}
+\end{figure}
+
+\subsection{Impact and valuation parameters}
+\label{app:impact_params}
+Premature deaths are summed over the grid cells as $\Delta M = \sum_i 0.65\,P_i\,y_0\,(e^{\beta\Delta C_i}-1)$ with the 2015 population $P_i$, of which 65\,\% are over 30 (Tutorial~4, \cite{qaei_spec}). The ozone relative risk is applied to the annual mean, because the data contain no daily maxima.
+\begin{table}[H]
+  \centering\small
+  \caption{Parameters of the climate, health and cost assessment.}
+  \label{tab:impact_params}
+  \begin{tabular}{lll}
+    \toprule
+    Parameter & Value & Source \\
+    \midrule
+    NO\textsubscript{\textit{x}} \acs{GWP}\textsubscript{100} & 34.7 & \parencite{lee2021} \\
+    Contrail \acs{SAF} factor (basic method) & 0.80 & \parencite{burkhardt2018} \\
+    Population 2015 & 7.35 billion & \parencite{gpwv4} \\
+    \acs{PM25} relative risk, baseline mortality & 1.01 per \si{\micro g.m^{-3}}, 0.7\,\%/yr (all-cause) & \parencite{qaei_spec} \\
+    Ozone relative risk, baseline mortality & 1.14 per 10\,ppbv, 490 per million/yr (respiratory) & \parencite{qaei_spec} \\
+    Ozone relative risk (alternative) & 1.04 per 10\,ppbv & \parencite{jerrett2009} \\
+    Social cost of carbon & \$226/t CO\textsubscript{2} (USD2024) & \parencite{epa2023} \\
+    Value of a statistical life & \$17.0\,M, US \acs{EPA} \$7.4\,M (2006) scaled & \parencite{qaei_spec} \\
+    Jet fuel price & \$0.78/kg (\$99/bbl), \acs{SAF} twice & \parencite{iata2024fuel,qaei_spec} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Humidity correction of Teoh et al.}
+\label{app:teoh}
+% pycontrails ExponentialBoostHumidityScaling, default parameters (qaei/T3_cocip.py, label "teoh2022")
+In the sensitivity case of \textcite{teoh2022}, the \acs{ERA5} humidity is first scaled as in the main runs and then boosted where the air is supersaturated,
+\begin{equation}
+  \text{RHi}_\text{corr} =
+  \begin{cases}
+    \text{RHi}/a, & \text{RHi}/a \le 1,\\
+    \min\!\left[(\text{RHi}/a)^{b},\ c\right], & \text{RHi}/a > 1.
+  \end{cases}
+  \label{eq:teoh}
+\end{equation}
+\textcite{teoh2022} fitted $a = \num{0.9779}$, $b = \num{1.635}$ and $c = 1.65$ to aircraft humidity measurements over the North Atlantic in 2019. I used the implementation in pycontrails \parencite{pycontrails} with its default values $a = 0.97$, $b = 1.7$ and $c = 1.7$. Below saturation, the correction is therefore identical to the main runs, and it only raises the humidity in ice-supersaturated air, for example from 120 to 144\,\% \acs{RHi}.
+
+\subsection{Overall engine efficiency}
+\label{app:eta}
+% code: qaei/T1_emissions.py, eta_overall(); constants in qaei/config.py
+The overall efficiency is the ratio of thrust power to fuel power. With the fuel flow $\dot m_f = \text{TSFC}\cdot F$ it depends only on the flight speed, the \acs{TSFC} and the \acs{LHV},
+\begin{equation}
+  \eta = \frac{F\,V}{\dot m_f\,\text{LHV}} = \frac{V}{\text{TSFC}\cdot\text{LHV}}, \qquad V = M\sqrt{\gamma\,\frac{R}{M_\text{air}}\,T}.
+  \label{eq:eta}
+\end{equation}
+I evaluate it at the condition at which the \acs{TSFC} is quoted (Mach~0.85, \acs{FL}450), not at the cruise Mach number of 0.88, since the \acs{TSFC} changes with the flight condition. \acs{FL}450 lies in the isothermal lower stratosphere of the ISA, so $T = \SI{216.65}{K}$ and $V = \SI{250.8}{m/s}$. With $\text{TSFC}\cdot\text{LHV} = \SI{803.5}{m/s}$, this gives $\eta = \num{0.312}$, close to the value of 0.3 suggested in Tutorial~1 \parencite{qaei_spec}. Using the same \acs{TSFC} at Mach~0.88 would give 0.323.
+
+The \acs{TSFC} of 0.657\,lb\,lbf$^{-1}$\,h$^{-1}$ is taken from the Wikipedia article on the BR700 family \parencite{wiki_br700}, which attributes it to \textcite{dubois2010}. The full text of that article is behind a paywall, so I could not verify the number in the original.
+\begin{table}[H]
+  \centering\small
+  \caption{Inputs to the overall efficiency.}
+  \label{tab:eta_inputs}
+  \begin{tabular}{lll}
+    \toprule
+    Input & Value & Source \\
+    \midrule
+    \acs{TSFC}, BR725 cruise & 0.657\,lb\,lbf$^{-1}$\,h$^{-1}$ = \SI{18.6}{g.kN^{-1}.s^{-1}} & \parencite{wiki_br700,dubois2010} \\
+    Reference condition & Mach~0.85, \acs{FL}450 (\SI{13716}{m}) & \parencite{wiki_br700,dubois2010} \\
+    \acs{LHV} of jet fuel & \SI{43.2}{MJ/kg} & \parencite{qaei_spec} \\
+    Static temperature & \SI{216.65}{K} (ISA, above 11\,km) & \parencite{icao_isa} \\
+    $\gamma$, $R$, $M_\text{air}$ & 1.4, \SI{8.314}{J.mol^{-1}.K^{-1}}, \SI{28.97}{g/mol} & \parencite{icao_isa} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Example of the humidity along the tracks}
+\label{app:curtain}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{CoCiP_FL410_check_20190116.png}
+  \caption{RHi along the tracks, 16 Jan 2019 (top outbound, bottom return) with the \acs{RHi} = 100\,\% contour in black.}
+  \label{fig:fl410check}
+\end{figure}
+
+
+\subsection{Seasonal conditions along the tracks}
+\label{app:met_monthly}
+% python -m qaei.report.plot_cocip (main_met); BAU main case, out and back; FL410 T: Apr-Aug 222.5 K, Sep-Feb 218.7 K
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{CoCiP_2019_met_monthly.png}
+  \caption{Monthly means of the per-flight median temperature and \acs{RHi}, and share of waypoints with a persistent contrail (2019, \acs{BAU}).}
+  \label{fig:met_monthly}
+\end{figure}
+
+\subsection{Daily energy forcing}
+\label{app:daily}
+% python -m qaei.report.plot_cocip (main_days); days with EF <= 0 not shown: basic 36, FL350 11, FL410 199
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{CoCiP_2019_vs_basic_daily.png}
+  \caption{Daily \acs{EF} per flight in 2019 (\acs{BAU}), days with \acs{EF} $\le 0$ not shown.}
+  \label{fig:adv_days}
+\end{figure}

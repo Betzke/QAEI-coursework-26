@@ -1,0 +1,18 @@
+% Numbers: Results_Basic/numerical.dat and supporting_output/Basic_full.dat
+\subsection{Atmospheric composition}
+\label{sec:composition}
+
+The composition response is taken from two GEOS-Chem simulations provided with the coursework, one with and one without the NO\textsubscript{\textit{x}} emissions of this route (data set LONG) \parencite{qaei_spec}. I scale their difference linearly by the ratio of my annual NO\textsubscript{\textit{x}} to the simulated 28.00\,Gg. The simulated emissions follow the same great circle as my route (correlation 0.9995) at about 12.6--13.6\,km, so apart from a slightly higher altitude only their magnitude differs. SO\textsubscript{2}, sulphate and \acs{nvPM} are not part of the simulated perturbation. The route NO\textsubscript{\textit{x}} increases the global ozone burden by 0.62\,Gg, the population-weighted surface ozone by 0.020\,pptv and the population-weighted \acs{PM25} by 0.0019\,\si{ng.m^{-3}} (Appendix~\ref{app:maps}). \acs{SAF} reduces all of them by exactly 5\,\%.
+
+\par\smallskip\noindent
+\begin{minipage}[c]{0.67\linewidth}
+The most striking result is where the impacts occur. The route only connects North America and Europe between 34 and 67$^\circ$N and never crosses Asia, yet 85\,\% of the \acs{PM25} exposure and 54\,\% of the ozone exposure occur there (Fig.~\ref{fig:pm_small}; Appendix~\ref{app:maps}). Ozone produced at cruise altitude lives for weeks and is spread around the northern hemisphere by the westerlies \parencite{eastham2016}. The \acs{PM25} increase is mainly ammonium nitrate, which forms where ammonia is abundant, and therefore peaks over the densely populated North China Plain and India \parencite{barrett2010}. The health damage of this route is thus largely borne by people far away from it.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.31\linewidth}
+  \centering
+  \includegraphics[width=\linewidth,trim=0 0 0 40,clip]{PM.png}
+  \captionsetup{justification=centering,skip=2pt,hypcap=false}
+  \captionof{figure}{Surface \acs{PM25} change.}
+  \label{fig:pm_small}
+\end{minipage}
+\par\smallskip

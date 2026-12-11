@@ -1,0 +1,84 @@
+# QAEI coursework 2026 - Premium airline (Gulfstream G650ER, LAX-JMK)
+# Method: Advanced
+# Generated: 2026-12-11 13:01
+# Contrails: own CoCiP runs, cocip_2019_daily.csv (365 days of 2019, sha1 884c2e2488)
+
+[BAU]
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                             102349  kg NOx (NO2 basis)
+Annual nvPM number                                1.77856e+22  #
+Global ozone burden change                        0.000619891  Tg
+Ozone mortalities (worldwide)                        0.616456  deaths/yr
+PM2.5 mortalities (worldwide)                        0.626075  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3551.52  tCO2 eq
+Climate impact NOx + CO2                                43204  tCO2 eq
+Climate impact contrails (GWP100)                     7252.39  tCO2 eq
+Flights with net cooling contrail                     1.78082  %
+Flights with net warming contrail                     35.3425  %
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    802643  USD2024
+Cost: climate - contrails                         1.63904e+06  USD2024
+Cost: air quality - ozone                         1.04949e+07  USD2024
+Cost: air quality - PM2.5                         1.06587e+07  USD2024
+Cost: climate total                               1.14032e+07  USD2024
+Cost: air quality total                           2.11536e+07  USD2024
+Cost: total environmental                         3.25568e+07  USD2024
+Annual fuel cost                                  9.78172e+06  USD2024
+Sens. contrails FL350                                 50711.9  tCO2 eq
+Sens. contrails ERA5 wind along track                  7137.7  tCO2 eq
+Sens. contrails FL350 + ERA5 wind                     50366.5  tCO2 eq
+Sens. contrails RHi scaling 0.90                        16494  tCO2 eq
+Sens. contrails RHi scaling 1.00                      4578.66  tCO2 eq
+Sens. contrails Teoh 2022 humidity                    12450.9  tCO2 eq
+Sens. contrails FL350 + Teoh 2022 humidity              73514  tCO2 eq
+Sens. contrails Teoh lat.-corrected humidity            11704  tCO2 eq
+Sens. contrails FL350 + Teoh lat.-corrected             76990  tCO2 eq
+Sens. contrails nvPM x2                               9113.02  tCO2 eq
+Sens. contrails FL350 + nvPM x2                       78162.6  tCO2 eq
+
+[SAF]
+Annual fuel burn (cruise only)                    1.25483e+07  kg
+Annual CO2                                        3.96525e+07  kg CO2
+Annual NOx                                            97231.8  kg NOx (NO2 basis)
+Annual nvPM number                                8.89281e+21  #
+Global ozone burden change                        0.000588896  Tg
+Ozone mortalities (worldwide)                        0.585633  deaths/yr
+PM2.5 mortalities (worldwide)                        0.594771  deaths/yr
+Climate impact CO2                                    39652.5  tCO2 eq
+Climate impact NOx (GWP100)                           3373.94  tCO2 eq
+Climate impact NOx + CO2                              43026.5  tCO2 eq
+Climate impact contrails (GWP100)                     5356.12  tCO2 eq
+Flights with net cooling contrail                     1.91781  %
+Flights with net warming contrail                     35.2055  %
+Cost: climate - CO2                               8.96147e+06  USD2024
+Cost: climate - NOx                                    762511  USD2024
+Cost: climate - contrails                         1.21048e+06  USD2024
+Cost: air quality - ozone                         9.97018e+06  USD2024
+Cost: air quality - PM2.5                         1.01257e+07  USD2024
+Cost: climate total                               1.09345e+07  USD2024
+Cost: air quality total                           2.00959e+07  USD2024
+Cost: total environmental                         3.10304e+07  USD2024
+Annual fuel cost                                  1.95634e+07  USD2024
+SAF/BAU contrail EF ratio, CoCiP (FL410)             0.738531  -
+SAF/BAU contrail EF ratio, CoCiP (FL350)             0.617066  -
+Sens. contrails FL350                                 31292.6  tCO2 eq
+Sens. contrails ERA5 wind along track                    5290  tCO2 eq
+Sens. contrails FL350 + ERA5 wind                     31260.6  tCO2 eq
+Sens. contrails Teoh 2022 humidity                    8734.56  tCO2 eq
+Sens. contrails FL350 + Teoh 2022 humidity            45066.3  tCO2 eq
+
+[SAF vs BAU]
+Avoided damage: CO2                                         0  USD2024
+Avoided damage: NOx                                   40132.2  USD2024
+Avoided damage: Contrails                              428558  USD2024
+Avoided damage: Ozone                                  524746  USD2024
+Avoided damage: PM2.5                                  532934  USD2024
+Avoided environmental damage (total)              1.52637e+06  USD2024
+Extra fuel cost of SAF                            9.78172e+06  USD2024
+Net benefit of SAF (avoided - extra cost)        -8.25535e+06  USD2024
+Benefit/cost ratio                                   0.156043  -
+Sens. CoCiP FL350: contrail cost BAU              1.14609e+07  USD2024
+Sens. CoCiP FL350: avoided contrail damage        4.38876e+06  USD2024
+Sens. CoCiP FL350: benefit/cost ratio                0.560901  -

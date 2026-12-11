@@ -1,0 +1,44 @@
+% Numbers: Results_Basic/numerical.dat and Results_Advanced/numerical.dat (365 CoCiP days).
+\subsection{Climate and health impacts}
+\label{sec:climate_health}
+
+With the basic contrail data, the route's climate impact is 232\,kt \acs{CO2eq} per year (\acs{GWP}\textsubscript{100}), of which contrails make up 81\,\% and CO\textsubscript{2} only 17\,\%. With my own \acs{CoCiP} runs at \acs{FL}410, it falls to 51\,kt, and the ranking reverses. CO\textsubscript{2} (39.7\,kt) dominates with 79\,\%, followed by contrails (7.3\,kt, 14\,\%) and NO\textsubscript{\textit{x}} (3.6\,kt, 7\,\%). The contrail data therefore decide not only the size but also the order of the climate impacts. \acs{SAF} lowers the climate impact by 16\,\% with the basic data, almost entirely through the assumed 20\,\% contrail reduction \parencite{burkhardt2018}, but by only 4\,\% with my own runs, because the tailpipe CO\textsubscript{2} is unchanged.
+
+The route NO\textsubscript{\textit{x}} causes 1.24 premature deaths per year (0.62 from ozone, 0.63 from \acs{PM25}; parameters in Appendix~\ref{app:impact_params}). Valued at \$21.2\,M, this health damage is 26 times the climate damage of the same NO\textsubscript{\textit{x}} (\$0.80\,M), so at cruise altitude NO\textsubscript{\textit{x}} matters mainly as an air pollutant. Most of these deaths occur in Asia, far from the route (Section~\ref{sec:composition}). \acs{SAF} avoids only 5\,\% of them (0.06 per year). The mortality is uncertain, because the 2015 population underestimates today's exposure by about 12\,\%, and with the ozone relative risk of \textcite{jerrett2009} the ozone deaths would fall by 70\,\%.
+
+% per passenger: / 730.5 flights / 11.4 passengers ; avoided 1.526 M (FL410) and 9.62 M (basic)
+
+\par\smallskip\noindent
+\begin{minipage}[c]{0.505\linewidth}
+Valued with a social cost of carbon (\acs{SCC}) of \$226/t \parencite{epa2023} and a value of a statistical life of \$17.0\,M (Appendix~\ref{app:impact_params}), the \acs{BAU} damage is \$73.5\,M per year with the basic method, dominated by contrails (58\,\%). With my own \acs{CoCiP} runs it falls to \$32.6\,M, and air quality becomes the largest term (65\,\%, Table~\ref{tab:costs}). An income-adjusted value of life would lower this term, since most of the exposure occurs in Asia. Per passenger, each one-way flight emits 4.8\,t of CO\textsubscript{2} and causes \$3{,}900 of environmental damage (\$8{,}800 with the basic data). At a jet fuel price of \$0.78/kg \parencite{iata2024fuel}, \acs{SAF} would add \$1{,}170 of fuel cost per passenger but avoid only \$180 of damage (\$1{,}160 with the basic data).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.475\linewidth}
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \captionsetup{justification=centering,skip=3pt,hypcap=false}
+  \captionof{table}{Annual impacts and cost of both scenarios.}
+  \label{tab:costs}
+  \begin{tabular}{@{}l*{4}{r}@{}}
+    \toprule
+     & \multicolumn{2}{c}{Basic} & \multicolumn{2}{c}{\acs{CoCiP}, \acs{FL}410} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+     & \acs{BAU} & \acs{SAF} & \acs{BAU} & \acs{SAF} \\
+    \midrule
+    Climate [kt \acs{CO2eq}] & 231.8 & 193.9 & 50.5 & 48.4 \\
+    Deaths [yr$^{-1}$] & 1.24 & 1.18 & 1.24 & 1.18 \\
+    \midrule
+    \textit{Cost [USD2024 M]} & & & & \\
+    Climate: CO\textsubscript{2} & 8.96 & 8.96 & 8.96 & 8.96 \\
+    Climate: NO\textsubscript{\textit{x}} & 0.80 & 0.76 & 0.80 & 0.76 \\
+    Climate: contrails & 42.63 & 34.10 & 1.64 & 1.21 \\
+    Air quality: ozone & 10.49 & 9.97 & 10.49 & 9.97 \\
+    Air quality: \acs{PM25} & 10.66 & 10.13 & 10.66 & 10.13 \\
+    \midrule
+    \textbf{Total environmental} & \textbf{73.54} & \textbf{63.92} & \textbf{32.56} & \textbf{31.03} \\
+    Fuel & 9.78 & 19.56 & 9.78 & 19.56 \\
+    \midrule
+    Avoided / extra cost & \multicolumn{2}{c}{9.62 / 9.78} & \multicolumn{2}{c}{1.53 / 9.78} \\
+    \textbf{Benefit/cost ratio} & \multicolumn{2}{c}{\textbf{0.98}} & \multicolumn{2}{c}{\textbf{0.16}} \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
+\par\smallskip

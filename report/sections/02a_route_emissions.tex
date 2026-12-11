@@ -1,0 +1,30 @@
+% Numbers: Results_Basic/numerical.dat and supporting_output/Basic_full.dat
+\subsection{Route, operations and emissions}
+\label{sec:emissions}
+
+The great-circle distance between Los Angeles and Mykonos is \SI{11238}{km} on a sphere with $R_E = \SI{6371}{km}$, within 0.01\,\% of the route length in the basic data. I treat the whole flight as cruise at \acs{FL}410, the initial cruise altitude of the G650ER \parencite{avweek_g650}, at Mach~0.88 in the standard atmosphere and still air, which gives 12.0\,h per flight. One round trip per day yields 730.5 flights per year. Climb, descent and the landing and take-off (\acs{LTO}) cycle are excluded, as permitted by the specification \parencite{qaei_spec}. With the standard \acs{LTO} times \parencite{icao_annex16_v2} and the engine data card \parencite{qaei_spec}, the \acs{LTO} would add about 3.5\,\% to the fuel burn.
+
+The fuel burn follows from the Breguet range equation. Instead of assuming the overall efficiency, I calculate it from available input parameters (Appendix~\ref{app:eta}). The end-of-cruise mass of 27.8\,t consists of the basic operating weight including crew (24.5\,t \parencite{avweek_g650}), 11.4 passengers (60\,\% of 19 seats) at 100\,kg each and an unused reserve of 10\,\% of the fuel capacity. This gives 17.2\,t of fuel per flight. The take-off mass of 45.0\,t and the fuel load of 19.4\,t stay below the maximum take-off mass (47.0\,t) and the tank capacity (21.9\,t) \parencite{qaei_spec}.
+
+\par\smallskip\noindent
+\begin{minipage}[c]{0.63\linewidth}
+The CO\textsubscript{2}, H\textsubscript{2}O and SO\textsubscript{2} emissions follow Tutorial~1 (600\,ppm sulphur, 98\,\% converted to SO\textsubscript{2}) \parencite{qaei_spec}. The cruise NO\textsubscript{\textit{x}} emission index (8.2\,g/kg) and the \acs{nvPM} number emission index (\num{1.42e15} per kg, without altitude correction) are derived from the \acs{ICAO} certification data with the Boeing Fuel Flow Method~2 \parencite{dubois2006}. For \acs{SAF}, I scale the NO\textsubscript{\textit{x}} index by 0.95 and the \acs{nvPM} index by 0.5 and set the sulphur content to zero \parencite{qaei_spec}, while fuel burn and CO\textsubscript{2} are unchanged (Table~\ref{tab:emissions}).  
+\end{minipage}\hfill
+\begin{minipage}[c]{0.35\linewidth}
+  \centering\footnotesize\setlength{\tabcolsep}{3pt}
+  \captionsetup{justification=centering,skip=3pt,hypcap=false}
+  \captionof{table}{Annual cruise emissions.}
+  \label{tab:emissions}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+     & \acs{BAU} & \acs{SAF} \\
+    \midrule
+    Fuel [t/yr] & \num{12548} & \num{12548} \\
+    CO\textsubscript{2} [t/yr] & \num{39653} & \num{39653} \\
+    NO\textsubscript{\textit{x}} [t/yr] & 102.3 & 97.2 \\
+    \acs{nvPM} number [\si{yr^{-1}}] & \num{1.78e22} & \num{8.89e21} \\
+    SO\textsubscript{2} [t/yr] & 14.8 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
+\par\smallskip

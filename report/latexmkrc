@@ -1,0 +1,2 @@
+# Imperial Sans (fontspec) needs XeLaTeX: plain "latexmk main.tex" now builds with xelatex
+$pdf_mode = 5;

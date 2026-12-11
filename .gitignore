@@ -1,0 +1,28 @@
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# input data is large and provided separately
+data/
+QAEI input data*/
+Emissions/
+GC_Output/
+QAEI_Contrails/
+# lecture/tutorial slides (not ours to publish)
+course_material/
+# ERA5 met downloaded for the CoCiP runs (large, re-downloadable)
+advanced_data/met_cache/
+advanced_data/*.log
+advanced_data/*.lock
+advanced_data/old_logs/
+# official Imperial LaTeX templates: fonts/logo (c) Imperial, students only -> not in the public repo
+imperial_latex_templates-main/
+*.xdv
+advanced_data/met_cache_sample/
+.vscode/
+# personal working notes (kept locally)
+REPORT_NOTES.md
+# CoCiP setup notes (kept locally)
+docs/
+# extra notes (content is in the report appendix)
+docs/

@@ -1,0 +1,101 @@
+\section{Advanced method: contrail modelling}
+\label{sec:advanced}
+
+% ---------------------------------------------------------------------
+\subsection{Choice and justification}
+% ---------------------------------------------------------------------
+Consistent with global estimates \parencite{lee2021}, contrails have the largest environmental cost of my route at 188.6\,kt\,\mbox{\acs{CO2eq}} per year with the basic method. Worth \$42.6\,M, it is 58\,\% of the total environmental cost of \$73.5\,M. Furthermore, whether sustainable aviation fuel (\acs{SAF}) pays off depends heavily on the accuracy of the contrail modelling, because in this coursework it halves the particle emissions and therefore the ice crystals in the contrails. The contrail damage thus makes up 89\,\% of the damage avoided by \acs{SAF} (\$8.53\,M of \$9.62\,M), and \acs{SAF} reaches a benefit/cost ratio of 0.98.
+However, this result is based first on pre-calculated forcing data, which do not identify the aircraft type and flight altitude, and second on the assumption that a 50\,\% reduction in ice crystals results in a 20\,\% reduction in contrail forcing \parencite{burkhardt2018}.
+That is why I used the advanced method for contrails, the largest impact and the one most sensitive to \acs{SAF}. I replaced the basic data with my own runs of the Contrail Cirrus Prediction model (\acs{CoCiP}) \parencite{schumann2012,pycontrails} for the G650ER, including the \acs{SAF} scenario. \acs{CoCiP} is faster than research-grade models like APCEMM and CLAMP and can hence simulate all flights within a year, and since the basic data were computed with the same model, the two are easily comparable (Fig.~\ref{fig:adv_daily}). Lastly, I created my own contrail model according to Tutorial~3 to better understand the mechanisms and to check the response of \acs{CoCiP} to \acs{SAF} (Section~\ref{sec:own_model}). It does not enter the main results, because the forcing requires a radiative transfer model, for which I use \acs{CoCiP} as in Tutorial~3 \parencite{qaei_spec}.
+
+% ---------------------------------------------------------------------
+\subsection{CoCiP simulations}
+% ---------------------------------------------------------------------
+\paragraph{Inputs.} I simulated the contrails with data from the year 2019 using \acs{CoCiP} \parencite{schumann2012} via pycontrails~0.66.0 \parencite{pycontrails} together with \acs{ERA5} reanalysis \parencite{hersbach2020,era5_pl,era5_sl} in order to generate results comparable to the daily values of the basic data.
+Instead of the pycontrails aircraft performance model, I used my own flight profile, a great circle with waypoints every 60\,s. The flight was assumed to be at a constant flight level and Mach~0.88 with an initial mass of 45.0\,t and an end mass of 27.8\,t. Other assumptions were the overall engine efficiency $\eta = \num{0.312}$ (Appendix~\ref{app:eta}) and the number emission index of non-volatile particulate matter (\acs{nvPM}) of the G650ER (Appendix~\ref{app:cocip_inputs}). The \num{14600} runs (40 per day, see Section~\ref{sec:adv_uncertainty}) required 160\,GB of \acs{ERA5} data and 1.6 days of computing.
+
+\paragraph{Cases.} The outbound flight is specified to depart at 09:00\,\acs{UTC} \parencite{qaei_spec}. The return flight is assumed to depart 12 hours later, to allow some analysis of potential differences in radiative forcing of contrails at different times of day. Besides simulating a flight at cruise altitude of \acs{FL}410 \parencite{avweek_g650}, I also simulate a flight at \acs{FL}350, a level usually below the tropopause that is more likely to be ice supersaturated \parencite{petzold2020,reutter2020}. This case serves as a reference for the comparison with the basic method and gives insight into how sensitive the contrails are to the flight altitude. With the exception of the meteorology, all other flight conditions are maintained identically, with the caveat that the G650ER would consume slightly more fuel at \acs{FL}350. The \acs{SAF} case differs from the business-as-usual (\acs{BAU}) case only in that the \acs{nvPM} emission index is reduced by 50\,\% \parencite{qaei_spec}.
+
+\paragraph{Model options.} Because ice supersaturation is underestimated in \acs{ERA5} \parencite{teoh2022,hildebrandt2026} (Section~\ref{sec:adv_uncertainty}), relative humidity with respect to ice is raised by 3\,\% (\acs{RHi}/0.97) in the main model run, the default setting in pycontrails \parencite{pycontrails}. Another model run was performed with the correction of \textcite{teoh2022} applied to relative humidity (Appendix~\ref{app:teoh}). For the main runs, winds were assumed to be still (Section~\ref{sec:emissions}), however, runs using \acs{ERA5} winds were performed as a sensitivity study. Other sensitivity studies included raising it by 11\,\% (\acs{RHi}/0.90) or leaving it unscaled, and doubling the \acs{nvPM} emissions of the \acs{BAU} run (Table~\ref{tab:cocip_cases}). 
+Except for the humidity scaling, other settings of the main model runs were the same as in the example notebook of pycontrails \parencite{pycontrails_cocip_nb}. As in the example a maximum contrail age of 10 hours was also used, but on 12 sample days a maximum age of 20 hours was evaluated as a sensitivity case (Section~\ref{sec:adv_uncertainty}).
+
+
+% ---------------------------------------------------------------------
+\subsection{Own contrail model}
+\label{sec:own_model}
+% ---------------------------------------------------------------------
+My contrail model consists of four steps (Fig.~\ref{fig:own_model}). 
+Ice particles only form a contrail when the Schmidt--Appleman criterion (\acs{SAC}) is fulfilled. If a contrail is formed, it only persists in the presence of ice-supersaturated air. 
+The initial crystal number is defined by the number of emitted \acs{nvPM} and the activation fraction \parencite{teoh2022}, while the fraction surviving the vortex phase is based on \textcite{lottermoser2025}. Step~4, a box model of the mature contrail driven by the \acs{ERA5} wind, is implemented, but since it does not compute any radiative forcing, I did not include it in the results shown here. I apply steps 1--3 of the model to the standard atmosphere \parencite{icao_isa} using mid-cruise mass.
+
+The most important result of my own model concerns the change when using \acs{SAF}. Since there are half as many crystals in the vortex phase of this scenario, a larger fraction survives than in the \acs{BAU} scenario, because there is less competition for the remaining water. Hence, the number of surviving crystals decreases by 35--42\,\% rather than 50\,\%. \acs{CoCiP}'s default scheme scales the losses with the ice mass only and therefore halves the number of crystals. In \acs{CoCiP}, the \acs{SAF} factor instead results from the larger ice crystals of the mature contrail. To test whether this affects my results, I reran \acs{CoCiP} on 12 sample days (the 15th of each month) with the experimental pycontrails option that uses the scheme of my model \parencite{lottermoser2025}, keeping all other settings identical. It reduces the \acs{BAU} forcing at \acs{FL}410 by 14\,\% and at \acs{FL}350 by 28\,\% relative to the default scheme. Similar to my model, the \acs{SAF} factor on these sample days increases at \acs{FL}350 from 0.66 to 0.68, whereas it decreases at \acs{FL}410 from 0.66 to 0.62. The default scheme of \acs{CoCiP} therefore underestimates the relative crystal survival with \acs{SAF}, but this changes the \acs{SAF} factor by only $\pm$0.04, and since the scheme of my model also lowers the \acs{BAU} forcing, the avoided contrail damage of \acs{SAF} decreases at both flight levels. The default scheme thus tends to overestimate the contrail benefit of \acs{SAF}, so my conclusion against \acs{SAF} (Section~\ref{sec:recommendation}) is conservative.
+
+\begin{figure}[h]
+  \centering
+  \begin{tikzpicture}[
+      font=\scriptsize, node distance=3.5mm,
+      mstep/.style={draw, line width=0.5pt, align=center, text width=30.5mm, minimum height=16mm, inner sep=2pt},
+      arr/.style={-{Latex[length=1.6mm]}, line width=0.5pt}]
+    \node[mstep] (s1) {\textbf{1 Formation, persistence}\\[1pt] $\Delta T_\text{SAC} < 0$, \acs{RHi} $>$ 100\,\%\\[2pt]
+      {\color{black!55}$T$, $p$, RHi, $\eta$, EI\textsubscript{H\textsubscript{2}O}, LHV}};
+    \node[mstep, right=of s1] (s2) {\textbf{2 Ice crystals} ($\sim$1\,s)\\[1pt] \mbox{$N_0 = \text{EI}_\text{nvPM}\,\dot m_f/V \times f_a$}\\[2pt]
+      {\color{black!55}nvPM number EI, fuel flow, $V$}};
+    \node[mstep, right=of s2] (s3) {\textbf{3 Vortex losses} ($\sim$2\,min)\\[1pt] survival fraction \cite{lottermoser2025}\\[2pt]
+      {\color{black!55}aircraft mass, wingspan, $T$, RHi}};
+    \node[mstep, right=of s3] (s4) {\textbf{4 Mature contrail} ($\le$10\,h)\\[1pt] width, depth, ice mass, $N$\\[2pt]
+      {\color{black!55}$T$, RHi, wind shear}};
+    \foreach \a/\b in {s1/s2, s2/s3, s3/s4} \draw[arr] (\a) -- (\b);
+  \end{tikzpicture}
+  \caption{Own contrail model following Tutorial~3 (inputs in grey).}
+  \label{fig:own_model}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Results and comparison with the basic method}
+\label{sec:adv_results}
+% ---------------------------------------------------------------------
+% Sample days (python -m qaei.report.report_stats, 12 days, 10 Dec): FL410 lu2025 EF x0.86, SAF 0.659->0.624;
+%   FL350 lu2025 EF x0.72, SAF 0.656->0.680; age20h x1.05 / x1.00; no_alt_cap x1.00 / x1.00
+% Numbers: Results_Advanced/numerical.dat and python -m qaei.report.report_stats (365 days)
+For each case, the mean energy forcing (\acs{EF}) per flight-km for each day is multiplied by the annual distance flown and converted to CO\textsubscript{2}-equivalents with the 100-year global warming potential (\acs{GWP}\textsubscript{100}) of CO\textsubscript{2} and a ratio of 0.42 between effective and instantaneous contrail forcing \parencite{teoh2020,lee2021}. The costs follow as in the basic method. The main code reads the daily \acs{CoCiP} results, so these values replace the basic contrail term in the advanced output (Table~\ref{tab:basic_vs_adv}). 
+When looking at the results, the contrails of the advanced method, cause 7.3 instead of 188.6\,kt \acs{CO2eq} per year, so the total climate impact of the route (\acs{GWP}\textsubscript{100}) falls from 232 to 51\,kt \acs{CO2eq} and the total environmental cost from \$73.5\,M to \$32.6\,M per year. Since \acs{SAF} can only reduce this much smaller contrail damage, its benefit/cost ratio drops from 0.98 to 0.16 at \acs{FL}410 (0.56 at \acs{FL}350), so \acs{SAF} pays off far less than the basic method suggests (Section~\ref{sec:costbenefit}).
+
+\begin{table}[h]
+  \centering\footnotesize
+  \caption{Contrail results, basic vs.\ advanced method (annual, \acs{BAU} unless stated).}
+  \label{tab:basic_vs_adv}
+  \begin{tabular}{lccc}
+    \toprule
+     & Basic data & Own \acs{CoCiP}, \acs{FL}410 & Own \acs{CoCiP}, \acs{FL}350 \\
+    \midrule
+    \acs{EF} per flight-km [GJ/km] & 77.5 & 3.0 & 20.8 \\
+    Flights with net warming / cooling contrail [\%] & 90 / 10 & 35 / 2 & 93 / 5 \\
+    Contrail \acs{CO2eq} [kt/yr] & 188.6 & 7.3 & 50.7 \\
+    Contrail cost [\$M/yr] & 42.6 & 1.6 & 11.5 \\
+    \acs{SAF} factor [--] & 0.80 \parencite{burkhardt2018} & 0.74 & 0.62 \\
+    \acs{SAF} benefit/cost ratio [--] & 0.98 & 0.16 & 0.56 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{CoCiP_2019_vs_basic.png}
+  \caption{Monthly-mean \acs{EF} per flight in 2019 (\acs{BAU}, own runs in still air, mean of both directions).}
+  \label{fig:adv_daily}
+\end{figure}
+
+The basic data have a persistent contrail on 99.7\,\% of the flights, which matches my \acs{FL}350 runs (98\,\%) but when looking at the \acs{FL}410 runs, the percentage is much lower(37\,\%). Even at \acs{FL}350, my forcing per flight is only 27\,\% of the basic value (Fig.~\ref{fig:adv_daily}, daily values in Appendix~\ref{app:daily}). Time of day does not explain it, since the basic flights (time stamps 01:00\,\acs{UTC}, not 09:00\,\acs{UTC} as specified) spend about half of the flight time in darkness, mine 58\,\% (outbound) and 100\,\% (return). The most likely cause for this is the aircraft, because the pycontrails example of Tutorial~3 \parencite{qaei_spec} flies a B787-9 at about 10\,km with twice the wingspan of the G650ER and a fuel flow of 5\,kg/s, 10--15 times its fuel per metre.
+
+
+At the cruise altitude \acs{FL}410, the forcing is lower by another factor of seven. As the same setup gives persistent contrails on 98\,\% of the flights at \acs{FL}350, and contrails also form at \acs{FL}410 (\acs{SAC} met at 44\,\% of the waypoints) the observed effects are based on the meterology and flight inputs. 
+The contrails persist only with a chance of 1.6\,\% , because \acs{FL}410 lies mostly in the dry lowermost stratosphere above the ice-supersaturated layers \parencite{petzold2020} (median \acs{RHi} 5\,\% vs.\ 39\,\% at \acs{FL}350, Appendix~\ref{app:curtain}). The forcing per flight is five times higher from September to February than from April to August. This can be explained, because in these warmer months, the \acs{SAC} is met at only 33 instead of 52\,\% of the waypoints at \acs{FL}410, and less than half as many contrails persist (Appendix~\ref{app:met_monthly}). A few flights dominate, with 5\,\% of the flights causing 62\,\% of the forcing.
+
+
+% ---------------------------------------------------------------------
+\subsection{Uncertainty analysis}
+\label{sec:adv_uncertainty}
+% ---------------------------------------------------------------------
+
+The largest uncertainty is the \acs{ERA5} humidity, which is sparsely observed at cruise altitude. \acs{ERA5} is too moist in the lowermost stratosphere \parencite{kruger2022}, so the many contrail-free waypoints at \acs{FL}410 are robust, but it underestimates ice supersaturation in the upper troposphere \parencite{hildebrandt2026}, where the few dominant contrails form. Moreover, \acs{FL}410 lies between the \acs{ERA5} levels at 175 and 200\,hPa, so thin supersaturated layers near the tropopause are not resolved. Raising \acs{RHi} by 11\,\% instead of 3\,\% multiplies the \acs{EF} by 2.3, leaving it unscaled by 0.63, and the correction of \textcite{teoh2022} increases it by 72\,\% at \acs{FL}410 and 45\,\% at \acs{FL}350. Doubling the \acs{nvPM} number adds 26--54\,\%, and the \acs{ERA5} wind changes it by less than 3\,\%. The wind also changes the round-trip fuel use by only \num{+0.6}\,\% on average (\num{-1.5} to \num{+4.5}\,\%), so the still-air assumption of the main runs is justified. The other factors are large, but typical for contrails, whose global forcing is itself uncertain by a factor of about three (57.4\,mW\,m$^{-2}$, 5--95\,\% range 17--98\,mW\,m$^{-2}$ \parencite[Table~2]{lee2021}). They change the size of the contrail damage, but not the conclusions, since even the most humid scaling leaves the contrail damage at \acs{FL}410 at 16.5\,kt \acs{CO2eq} per year, less than a tenth of the basic value. Because a few flights dominate, one year of weather gives a 90\,\% confidence range of $\times$0.77--1.25 for the annual mean at \acs{FL}410, $\times$0.93--1.07 at \acs{FL}350 and $\pm$0.03 for the \acs{SAF} factor (bootstrap over the days of 2019, without interannual variability). On the sample days, a maximum contrail age of 20\,h instead of 10\,h increases the \acs{EF} by 5\,\% at \acs{FL}410 and not at all at \acs{FL}350, and removing the 13\,km altitude limit of \acs{CoCiP} has no effect.
+The return flight at 21:00\,\acs{UTC}, almost entirely at night, when contrails mainly warm, causes 61\,\% more forcing than the outbound flight at \acs{FL}350 (90\,\% range 47--77\,\%), whereas the difference of 13\,\% at \acs{FL}410 is not significant. The basic assumption of equal forcing in both directions therefore does not hold in general. None of these cases raises the benefit/cost ratio at \acs{FL}410 above 0.21. At \acs{FL}350, only raising \acs{RHi} by 11\,\% would make \acs{SAF} cost-effective (1.10).

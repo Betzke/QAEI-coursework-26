@@ -1,0 +1,17 @@
+name: qaei
+channels:
+  - conda-forge
+dependencies:
+  # versions used for the submitted results (CoCiP results depend on the pycontrails version)
+  - python=3.12
+  - numpy=2.5
+  - scipy=1.18
+  - xarray=2026.9
+  - netCDF4=1.7
+  - pandas=3.1
+  - matplotlib=3.11
+  - cartopy=0.26
+  - pycontrails=0.66.0
+  - tqdm
+  - jupyterlab
+  - ipykernel
